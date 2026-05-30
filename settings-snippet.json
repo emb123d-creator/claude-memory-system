@@ -1,0 +1,29 @@
+{
+  "_comment": "Add these hooks to your ~/.claude/settings.json. Replace YOU and YOUR-PROJECT with your actual paths.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\YOU\\.claude\\hooks\\session-start-memory.ps1\"",
+            "timeout": 15,
+            "statusMessage": "Loading memory..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\YOU\\.claude\\hooks\\save-session-memory.ps1\"",
+            "timeout": 10,
+            "statusMessage": "Saving session log..."
+          }
+        ]
+      }
+    ]
+  }
+}
